@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --bg: 251 248 243; --card: 255 255 255; --fg: 27 24 52; --muted: 104 102 128; --line: 232 227 218; }
+.dark { --bg: 11 11 22; --card: 21 21 40; --fg: 241 239 250; --muted: 158 156 184; --line: 44 44 70; }
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply bg-surface text-fg font-sans antialiased transition-colors duration-300; }
+  h1, h2, h3, h4 { @apply font-display tracking-tight; }
+  ::selection { @apply bg-gold-400/40; }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-thumb { @apply rounded-full bg-brand-300/60; }
+}
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 active:scale-95 disabled:opacity-50; }
+  .btn-primary { @apply btn bg-brand-700 text-white shadow-lg shadow-brand-700/25 hover:-translate-y-0.5 hover:bg-brand-800; }
+  .btn-gold { @apply btn bg-gold-400 text-brand-950 shadow-lg shadow-gold-500/30 hover:-translate-y-0.5 hover:bg-gold-300; }
+  .btn-ghost { @apply btn border border-line bg-card text-fg hover:border-brand-500 hover:text-brand-600; }
+  .btn-danger { @apply btn bg-red-500/10 text-red-600 hover:bg-red-500 hover:text-white; }
+  .card { @apply rounded-2xl border border-line bg-card shadow-sm; }
+  .card-hover { @apply card transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-brand-700/10; }
+  .input { @apply w-full rounded-xl border border-line bg-card px-4 py-2.5 text-sm text-fg outline-none transition placeholder:text-muted/70 focus:border-brand-500 focus:ring-4 focus:ring-brand-500/15; }
+  .eyebrow { @apply inline-flex items-center gap-2 rounded-full border border-gold-500/30 bg-gold-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-gold-600; }
+  .text-gradient { @apply bg-gradient-to-r from-brand-500 via-brand-600 to-gold-500 bg-clip-text text-transparent; }
+  .glass { @apply border border-white/20 bg-white/10 backdrop-blur-xl; }
+}
